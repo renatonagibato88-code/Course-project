@@ -1,77 +1,99 @@
-#define _CRT_SECURE_NO_WARNINGS
 #include <stdio.h>
+#include <stdlib.h>
+#include <errno.h>
+#include <ctype.h>
 #include <math.h>
+
 #include "functions.h"
 
-
-double read_input(void) {
+int main(void)
+{
+    char input[128];
     double x;
-    printf("Введите давление на выходе X (диапазон от 0.5 до 5.0): ");
-    if (scanf("%lf", &x) != 1) {
-        printf("Ошибка: введено не числовое значение.\n");
-        return -1.0; 
+    double q;
+    int is_nominal;
+
+    printf("Курсовой проект. Вариант 10 — мониторинг давления на выходе реактора.\n");
+    printf("Введите давление X в диапазоне от 0.5 до 5.0 бар: ");
+
+    if (fgets(input, sizeof(input), stdin) == NULL) {
+        printf("Ошибка: не удалось прочитать входные данные.\n");
+        return 1;
     }
-    
+
+    if (!read_input(input, &x)) {
+        printf("Ошибка: необходимо ввести одно конечное числовое значение.\n");
+        return 1;
+    }
+
     if (x < 0.5 || x > 5.0) {
-        printf("АВАРИЯ: Показания датчика давления (%.2f бар) вне диапазона работы [0.5; 5.0]!\n", x);
-        return -1.0;
+        printf("АВАРИЯ: давление %.2f бар вне допустимого диапазона [0.5; 5.0].\n", x);
+        printf("Вычисление Q заблокировано: показания датчика недостоверны.\n");
+        return 1;
     }
-    return x;
-}
 
+    q = calculateQ(x);
+    is_nominal = control(x);
 
-double calculateQ(double x) {
-    if (x < 1.5) {
-        return (x - 1.5) * (x - 1.5) / 1.0 + 8.0;
-    } 
-    else if (x <= 3.5) {
-        return 2.0 * sqrt(x - 2.5 + 2.0) + 42.0;
-    } 
-    else {
-        return 3.0 * (x - 3.5) + 60.0;
-    }
-}
+    printf("Вычислено значение Q = %.2f усл. ед.\n", q);
 
-
-int control(double x) {
-    if (x >= 1.5 && x <= 3.5) {
-        return 1; 
-    }
-    return 0; 
-}
-
-
-void print_state(int is_nominal) {
     if (is_nominal) {
-        printf("Состояние: Штатный режим работы реактора.\n");
+        printf("CONTROL = 1. STATE: штатный режим работы реактора.\n");
     } else {
-        printf("Состояние: Отклонение технологического процесса!\n");
+        printf("CONTROL = 0. STATE: отклонение от штатного режима.\n");
     }
-}
-
-
-void statistics(void) {
-    
-    printf("[Заглушка]: Расчет статистики по массиву выборки будет реализован на следующем этапе.\n");
-}
-
-int main(void) {
-    double x = read_input();
-    
-    
-    if (x < 0) {
-        return 1; 
-    }
-
-    double q = calculateQ(x);
-    printf("Вычислено значение Q = %.2f\n", q);
-
-    
-    int is_nominal = control(x);
-    print_state(is_nominal);
-    
-    
-    statistics();
 
     return 0;
+}
+
+/*
+ * Преобразует переданную строку в double.
+ * Ввод строки и сообщения пользователю находятся в main().
+ */
+int read_input(const char *input, double *x)
+{
+    char *end;
+    double value;
+
+    if (input == NULL || x == NULL) {
+        return 0;
+    }
+
+    errno = 0;
+    value = strtod(input, &end);
+
+    if (input == end || errno == ERANGE || !isfinite(value)) {
+        return 0;
+    }
+
+    while (isspace((unsigned char)*end)) {
+        ++end;
+    }
+
+    if (*end != '\0') {
+        return 0;
+    }
+
+    *x = value;
+    return 1;
+}
+
+/* Вычисляет Q по соответствующей ветви кусочной функции. */
+double calculateQ(double x)
+{
+    if (x < 1.5) {
+        return (x - 1.5) * (x - 1.5) + 8.0;
+    }
+
+    if (x <= 3.5) {
+        return 2.0 * sqrt(x - 0.5) + 42.0;
+    }
+
+    return 3.0 * (x - 3.5) + 60.0;
+}
+
+/* Возвращает 1 для штатного диапазона давления и 0 в остальных случаях. */
+int control(double x)
+{
+    return (x >= 1.5 && x <= 3.5) ? 1 : 0;
 }

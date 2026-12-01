@@ -96,9 +96,10 @@ $$
 $X \rightarrow f(X) \rightarrow Q \rightarrow CONTROL \rightarrow STATE.$
 
 
-![Блок-схема алгоритма](flowchart.svg)
+<img width="427" height="694" alt="image" src="https://github.com/user-attachments/assets/f484f95a-bcea-4f85-ac5c-c122bda29384" />
 
-Схема показывает получение $X$, проверку корректности и диапазона, выбор ветви $f(X)$, вычисление $Q$, определение $CONTROL$ и вывод $STATE$. Файл flowchart.svg хранится в корне репозитория рядом с этим README.
+
+Схема показывает получение $X$, проверку корректности и диапазона, выбор ветви $f(X)$, вычисление $Q$, определение $CONTROL$ и вывод $STATE$. 
 
 ### Структура программы
 

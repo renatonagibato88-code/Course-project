@@ -1,3 +1,4 @@
+<img width="428" height="882" alt="схема drawio (1)" src="https://github.com/user-attachments/assets/98eef6a8-09c6-43a4-a72f-870d3d42f875" />
 # Курсовой проект
 
 ## Вариант 10. Мониторинг реактора: давление на выходе
@@ -99,9 +100,9 @@ Q = 3(4.0 - 3.5) + 60 = 1.5 + 60 = 61.50.
 X \rightarrow f(X) \rightarrow Q \rightarrow CONTROL \rightarrow STATE.
 \]
 
-![Блок-схема алгоритма](flowchart.svg)
+<img width="428" height="882" alt="схема drawio (1)" src="https://github.com/user-attachments/assets/b3d6c21b-2dde-419d-9028-f5cc175f943e" />
 
-Схема показывает получение \(X\), проверку корректности и диапазона, выбор ветви \(f(X)\), вычисление \(Q\), определение \(CONTROL\) и вывод \(STATE\). Файл flowchart.svg хранится в корне репозитория рядом с этим README.
+Схема показывает получение \(X\), проверку корректности и диапазона, выбор ветви \(f(X)\), вычисление \(Q\), определение \(CONTROL\) и вывод \(STATE\).
 
 ### Структура программы
 

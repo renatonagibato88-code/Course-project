@@ -1,0 +1,6 @@
+# Includes malformed and out-of-range records
+1.0
+abc
+0.4
+5.1
+4.0

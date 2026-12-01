@@ -112,19 +112,3 @@ X \rightarrow f(X) \rightarrow Q \rightarrow CONTROL \rightarrow STATE.
 - control(double x) — возвращает код штатного режима.
 
 Функция print_state() не используется: вывод состояния встроен в main(). Функция statistics() также отсутствует, поскольку расчёт статистики не предусмотрен постановкой задачи и её заглушка не выполняла полезных действий.
-
-### Компиляция
-
-Для компилятора GCC:
-
-\`\`\`bash
-gcc -std=c99 -Wall -Wextra -Wpedantic main.c -lm -o course_project
-\`\`\`
-
-Запуск:
-
-\`\`\`bash
-./course_project
-\`\`\`
-
-В Windows (MinGW) исполняемый файл можно запустить командой course_project.exe.

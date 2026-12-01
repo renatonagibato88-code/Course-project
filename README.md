@@ -44,12 +44,12 @@ CONTROL(X) =
 
 Пример measurements.txt:
 
-\`\`\`text
+```text
 # Давление X, бар
 1.0
 3.30
 4.0
-\`\`\`
+```
 
 Программа открывает файл один раз и последовательно читает его построчно. Для каждой корректной записи выполняется цепочка:
 
@@ -74,27 +74,27 @@ CONTROL(X) =
 
 Скомпилируйте программу:
 
-\`\`\`bash
+```bash
 gcc -std=c99 -Wall -Wextra -Wpedantic main.c -lm -o course_project
-\`\`\`
+```
 
 Потоковая обработка файла с подробным выводом (режим по умолчанию):
 
-\`\`\`bash
+```bash
 ./course_project --file measurements.txt
-\`\`\`
+```
 
 Компактная табличная форма:
 
-\`\`\`bash
+```bash
 ./course_project --file measurements.txt --mode compact
-\`\`\`
+```
 
 Справка по параметрам:
 
-\`\`\`bash
+```bash
 ./course_project --help
-\`\`\`
+```
 
 Доступные настройки:
 - --file FILE или -f FILE — путь к входному файлу;

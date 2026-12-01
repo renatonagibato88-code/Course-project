@@ -1,4 +1,4 @@
-<img width="428" height="882" alt="схема drawio (1)" src="https://github.com/user-attachments/assets/98eef6a8-09c6-43a4-a72f-870d3d42f875" />
+
 # Курсовой проект
 
 ## Вариант 10. Мониторинг реактора: давление на выходе

@@ -3,6 +3,7 @@
 #include <errno.h>
 #include <ctype.h>
 #include <math.h>
+#include <string.h>
 
 #include "functions.h"
 
@@ -12,12 +13,22 @@ int main(void)
     double x;
     double q;
     int is_nominal;
+    int ch;
 
     printf("Курсовой проект. Вариант 10 — мониторинг давления на выходе реактора.\n");
     printf("Введите давление X в диапазоне от 0.5 до 5.0 бар: ");
 
     if (fgets(input, sizeof(input), stdin) == NULL) {
         printf("Ошибка: не удалось прочитать входные данные.\n");
+        return 1;
+    }
+
+    /* Не принимаем обрезанную из-за переполнения буфера строку. */
+    if (strchr(input, '\n') == NULL && !feof(stdin)) {
+        while ((ch = getchar()) != '\n' && ch != EOF) {
+            /* Очистка остатка слишком длинной строки. */
+        }
+        printf("Ошибка: введённая строка слишком длинная.\n");
         return 1;
     }
 

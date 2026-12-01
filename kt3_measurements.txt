@@ -1,0 +1,4 @@
+# X pressure measurements in bar, one value per line
+1.0
+3.30
+4.0

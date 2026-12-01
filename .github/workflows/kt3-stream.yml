@@ -1,0 +1,17 @@
+name: KT3 streaming mode tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile original interactive program
+        run: gcc -std=c99 -Wall -Wextra -Wpedantic main.c -lm -o course_project
+      - name: Compile and test additional KT3 streaming program
+        run: sh tests/test_kt3_stream.sh

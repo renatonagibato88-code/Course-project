@@ -56,7 +56,7 @@ int read_input(double *x)
     return 1;
 }
 
-/* Вычисляет Q по соответствующей ветви кусочной функции. */
+
 double calculate_q(double x)
 {
     if (x < 1.5) {
@@ -70,7 +70,7 @@ double calculate_q(double x)
     return 3.0 * (x - 3.5) + 60.0;
 }
 
-/* Возвращает 1 для штатного диапазона давления и 0 в остальных случаях. */
+
 int control(double x)
 {
     return (x >= 1.5 && x <= 3.5) ? 1 : 0;

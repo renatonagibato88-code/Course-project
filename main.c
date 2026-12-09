@@ -55,13 +55,16 @@ static void print_menu(void)
 /* Читает одну строку и преобразует её в конечное число. */
 static int read_number(const char *prompt, double *value)
 {
-    char buffer[LINE_SIZE], *end;
+    char buffer[LINE_SIZE], *end, *start;
     if (prompt != NULL) printf("%s", prompt);
     if (fgets(buffer, sizeof buffer, stdin) == NULL) return 0;
+    start = buffer;
+    while (isspace((unsigned char)*start)) ++start;
     errno = 0;
-    *value = strtod(buffer, &end);
+    *value = strtod(start, &end);
+    if (start == end || errno == ERANGE || !isfinite(*value)) return 0;
     while (isspace((unsigned char)*end)) ++end;
-    return end != buffer && *end == '\0' && errno != ERANGE && isfinite(*value);
+    return *end == '\0';
 }
 
 /* Выполняет интерактивный расчёт одного измерения. */
@@ -281,9 +284,15 @@ int main(int argc, char **argv)
         } else if (!strcmp(argv[i], "--low") || !strcmp(argv[i], "--high")) {
             int is_low = !strcmp(argv[i], "--low");
             if (++i >= argc) { print_usage(argv[0]); return 2; }
-            errno = 0;
-            value = strtod(argv[i], NULL);
-            if (errno == ERANGE || !isfinite(value)) return 2;
+            {
+                char *end;
+                errno = 0;
+                value = strtod(argv[i], &end);
+                if (argv[i] == end || *end != '\0' || errno == ERANGE || !isfinite(value)) {
+                    fprintf(stderr, "Некорректное числовое значение: %s\\n", argv[i]);
+                    return 2;
+                }
+            }
             if (is_low) low = value; else high = value;
         } else {
             fprintf(stderr, "Неизвестный аргумент: %s\n", argv[i]);
@@ -303,7 +312,17 @@ int main(int argc, char **argv)
 /* Считывает давление и возвращает типизированный статус ввода. */
 InputStatus read_input(double *x)
 {
-    if (x == NULL || scanf("%lf", x) != 1 || !isfinite(*x))
+    char buffer[LINE_SIZE], *end, *start;
+    if (x == NULL || fgets(buffer, sizeof buffer, stdin) == NULL)
+        return INPUT_ERROR;
+    start = buffer;
+    while (isspace((unsigned char)*start)) ++start;
+    errno = 0;
+    *x = strtod(start, &end);
+    if (start == end || errno == ERANGE || !isfinite(*x))
+        return INPUT_ERROR;
+    while (isspace((unsigned char)*end)) ++end;
+    if (*end != '\\0')
         return INPUT_ERROR;
     if (*x < 0.5 || *x > 5.0)
         return INPUT_OUT_OF_RANGE;

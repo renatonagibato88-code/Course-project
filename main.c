@@ -143,9 +143,6 @@ static void process_line(const char *line, unsigned long line_no,
     if (stats->processed == 1 || q < stats->min_q) stats->min_q = q;
     if (stats->processed == 1 || q > stats->max_q) stats->max_q = q;
 
-    if (state == STATE_DEVIATION && mode == MODE_COMPACT) {
-        /* Compact mode prints every valid row; filtering is a separate option. */
-    }
     if (mode == MODE_COMPACT)
         printf("%6lu | %6.3f | %11.2f | %7d | %s\n", line_no, x, q,
                state == STATE_NOMINAL, state == STATE_NOMINAL ? "ШТАТНЫЙ" : "ОТКЛОНЕНИЕ");
@@ -274,8 +271,10 @@ int main(int argc, char **argv)
             return 0;
         } else if (!strcmp(argv[i], "--file") || !strcmp(argv[i], "-f")) {
             file_mode = 1;
-            if (++i >= argc) { print_usage(argv[0]); return 2; }
-            path = argv[i];
+            if (i + 1 < argc && strncmp(argv[i + 1], "--", 2) != 0)
+                path = argv[++i];
+            else
+                path = NULL;
         } else if (!strcmp(argv[i], "--mode")) {
             if (++i >= argc) { print_usage(argv[0]); return 2; }
             if (!strcmp(argv[i], "detailed")) mode = MODE_DETAILED;

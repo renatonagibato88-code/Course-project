@@ -134,6 +134,8 @@ $X \rightarrow f(X) \rightarrow Q \rightarrow CONTROL \rightarrow STATE.$
 
 ### Схема главного меню
 
+![Схема главного меню](docs/menu-flow.svg)
+
 ```mermaid
 flowchart TD
     A([Старт]) --> M[Главное меню]
@@ -147,6 +149,8 @@ flowchart TD
 ```
 
 ### Схема потоковой обработки
+
+![Схема потоковой обработки файла и stdin](docs/file-processing.svg)
 
 ```mermaid
 flowchart TD
@@ -165,6 +169,8 @@ flowchart TD
 ```
 
 ### Схема расчёта и сводки
+
+![Пример статистического отчёта](docs/statistics-report.svg)
 
 ```mermaid
 flowchart LR

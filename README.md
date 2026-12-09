@@ -130,11 +130,13 @@ $X \rightarrow f(X) \rightarrow Q \rightarrow CONTROL \rightarrow STATE.$
 3. Настройка границ штатного режима.
 4. Выход.
 
-Меню и результаты выводятся в `stdout`, диагностические сообщения — в `stderr`.
+Меню и результаты выводятся в `stdout`, диагностические сообщения — в `stderr`. Все три схемы сохранены в редактируемом формате diagrams.net (`.drawio`); ссылки открывают их непосредственно в веб-редакторе draw.io.
 
 ### Схема главного меню
 
 ![Схема главного меню](docs/menu-flow.svg)
+
+[Открыть и редактировать схему в draw.io](https://app.diagrams.net/?url=https%3A%2F%2Fraw.githubusercontent.com%2Frenatonagibato88-code%2FCourse-project%2Fmain%2Fdocs%2Fmenu-flow.drawio) · [Исходный файл .drawio](docs/menu-flow.drawio)
 
 ```mermaid
 flowchart TD
@@ -151,6 +153,8 @@ flowchart TD
 ### Схема потоковой обработки
 
 ![Схема потоковой обработки файла и stdin](docs/file-processing.svg)
+
+[Открыть и редактировать схему в draw.io](https://app.diagrams.net/?url=https%3A%2F%2Fraw.githubusercontent.com%2Frenatonagibato88-code%2FCourse-project%2Fmain%2Fdocs%2Ffile-processing.drawio) · [Исходный файл .drawio](docs/file-processing.drawio)
 
 ```mermaid
 flowchart TD
@@ -171,6 +175,8 @@ flowchart TD
 ### Схема расчёта и сводки
 
 ![Пример статистического отчёта](docs/statistics-report.svg)
+
+[Открыть и редактировать схему в draw.io](https://app.diagrams.net/?url=https%3A%2F%2Fraw.githubusercontent.com%2Frenatonagibato88-code%2FCourse-project%2Fmain%2Fdocs%2Fstatistics-report.drawio) · [Исходный файл .drawio](docs/statistics-report.drawio)
 
 ```mermaid
 flowchart LR

@@ -288,7 +288,7 @@ int main(int argc, char **argv)
                 errno = 0;
                 value = strtod(argv[i], &end);
                 if (argv[i] == end || *end != '\0' || errno == ERANGE || !isfinite(value)) {
-                    fprintf(stderr, "Некорректное числовое значение: %s\\n", argv[i]);
+                    fprintf(stderr, "Некорректное числовое значение: %s\n", argv[i]);
                     return 2;
                 }
             }
@@ -321,7 +321,7 @@ InputStatus read_input(double *x)
     if (start == end || errno == ERANGE || !isfinite(*x))
         return INPUT_ERROR;
     while (isspace((unsigned char)*end)) ++end;
-    if (*end != '\\0')
+    if (*end != '\0')
         return INPUT_ERROR;
     if (*x < 0.5 || *x > 5.0)
         return INPUT_OUT_OF_RANGE;

@@ -21,7 +21,7 @@ printf '1.0\n3.30\n4.0\n' | "$TMP/course_project" --file - >"$TMP/stdin"
 grep -F "обработано=3, отклонено=0" "$TMP/stdin" >/dev/null
 printf '1.0\n3.30\n4.0\n' | "$TMP/course_project" --file >"$TMP/stdin_no_path"
 grep -F "обработано=3, отклонено=0" "$TMP/stdin_no_path" >/dev/null
-printf '4.0\n' | "$TMP/course_project" >"$TMP/menu"
+printf '1\n4.0\n4\n' | "$TMP/course_project" >"$TMP/menu"
 grep -F "Q = 61.50" "$TMP/menu" >/dev/null
 printf '3\n1.2\n3.8\n4\n' | "$TMP/course_project" >"$TMP/settings"
 grep -F "Параметры контроля обновлены" "$TMP/settings" >/dev/null

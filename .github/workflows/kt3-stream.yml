@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Compile combined program
-        run: gcc -std=c99 -Wall -Wextra -Wpedantic main.c -lm -o course_project
-      - name: Test interactive and KT3 file modes
+      - name: Compile modular application
+        run: gcc -std=c99 -Wall -Wextra -Wpedantic main.c io.c process.c -lm -o course_project
+      - name: Run unit and integration tests
         run: sh tests/test_kt3_stream.sh

@@ -59,4 +59,7 @@ grep -F "обработано=1, отклонено=1" "$TMP/long-out" >/dev/nul
 "$TMP/course_project" --file kt3_measurements.txt --low 1.2 --high 3.8 >"$TMP/bounds"
 grep -F "CONTROL=1" "$TMP/bounds" >/dev/null
 
+"$TMP/course_project" --help >"$TMP/help"
+grep -F "Использование:" "$TMP/help" >/dev/null
+
 echo "Course project tests: OK"

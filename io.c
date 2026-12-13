@@ -90,4 +90,6 @@ void print_menu(void)
     puts("2. Обработка файла (или stdin)");
     puts("3. Настройка параметров контроля");
     puts("4. Выход");
+    fputs("Выберите пункт: ", stdout);
+    fflush(stdout);
 }
